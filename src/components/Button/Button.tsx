@@ -1,5 +1,5 @@
-import React from "react";
-import styled from "styled-components";
+import React from 'react';
+import styled from 'styled-components';
 
 export interface ButtonProps {
   label: string;
@@ -17,14 +17,10 @@ const StyledButton = styled.button<{
   cursor: pointer;
   color: white;
   background-color: ${(props) =>
-    props.disabled ? "gray" : props.backgroundColor || "blue"};
+    props.disabled ? 'gray' : props.backgroundColor || 'blue'};
 `;
 
-const Button = ({
-  label,
-  backgroundColor,
-  disabled = false,
-}: ButtonProps) => {
+const Button = ({ label, backgroundColor, disabled = false }: ButtonProps) => {
   return (
     <StyledButton backgroundColor={backgroundColor} disabled={disabled}>
       {label}

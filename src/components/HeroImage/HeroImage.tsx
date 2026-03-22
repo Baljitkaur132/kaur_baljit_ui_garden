@@ -1,5 +1,5 @@
-import React from "react";
-import styled from "styled-components";
+import React from 'react';
+import styled from 'styled-components';
 
 interface HeroImageProps {
   backgroundImage: string;
@@ -22,16 +22,14 @@ const HeroWrapper = styled.div<{
   justify-content: center;
   position: relative;
   color: white;
-  cursor: ${(props) => (props.$disabled ? "not-allowed" : "default")};
+  cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'default')};
 
   &::after {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
     background-color: ${(props) =>
-      props.$disabled
-        ? "rgba(128,128,128,0.6)"
-        : "rgba(0,0,0,0.4)"};
+      props.$disabled ? 'rgba(128,128,128,0.6)' : 'rgba(0,0,0,0.4)'};
   }
 `;
 
@@ -48,10 +46,7 @@ const HeroImage: React.FC<HeroImageProps> = ({
   disabled,
 }) => {
   return (
-    <HeroWrapper
-      $backgroundImage={backgroundImage}
-      $disabled={disabled}
-    >
+    <HeroWrapper $backgroundImage={backgroundImage} $disabled={disabled}>
       <Content>
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}

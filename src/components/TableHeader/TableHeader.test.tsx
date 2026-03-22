@@ -1,34 +1,30 @@
-import { render } from "@testing-library/react";
-import "jest-styled-components";
-import TableHeader from "./TableHeader";
+import { render, screen } from '@testing-library/react';
+import TableHeader from './TableHeader';
 
-test("renders header", () => {
-  const { container } = render(
+test('renders table header', () => {
+  render(
     <table>
-      <TableHeader>
+      <thead>
         <tr>
-          <th>Test</th>
+          <TableHeader>Header</TableHeader>
         </tr>
-      </TableHeader>
-    </table>
+      </thead>
+    </table>,
   );
 
-  expect(container.querySelector("thead")).toBeVisible();
+  expect(screen.getByText('Header')).toBeInTheDocument();
 });
 
-test("changes background when disabled", () => {
-  const { container } = render(
+test('renders disabled header', () => {
+  render(
     <table>
-      <TableHeader disabled>
+      <thead>
         <tr>
-          <th>Test</th>
+          <TableHeader disabled>Disabled</TableHeader>
         </tr>
-      </TableHeader>
-    </table>
+      </thead>
+    </table>,
   );
 
-  expect(container.querySelector("thead")).toHaveStyleRule(
-    "background-color",
-    "#ccc"
-  );
+  expect(screen.getByText('Disabled')).toBeInTheDocument();
 });

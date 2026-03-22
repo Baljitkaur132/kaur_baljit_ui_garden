@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import HeroImage from "./HeroImage";
+import type { Meta, StoryObj } from '@storybook/react';
+import HeroImage from './HeroImage';
 
 const meta: Meta<typeof HeroImage> = {
-  title: "Components/HeroImage",
+  title: 'Components/HeroImage',
   component: HeroImage,
 };
 
@@ -12,17 +12,17 @@ type Story = StoryObj<typeof HeroImage>;
 
 export const Default: Story = {
   args: {
-    backgroundImage: "https://via.placeholder.com/1200x400",
-    title: "Welcome to UI Garden",
-    subtitle: "Beautiful reusable components",
+    backgroundImage: 'https://via.placeholder.com/1200x400',
+    title: 'Welcome to UI Garden',
+    subtitle: 'Beautiful reusable components',
   },
 };
 
 export const Disabled: Story = {
   args: {
-    backgroundImage: "https://via.placeholder.com/1200x400",
-    title: "Disabled Hero",
-    subtitle: "This is disabled",
+    backgroundImage: 'https://via.placeholder.com/1200x400',
+    title: 'Disabled Hero',
+    subtitle: 'This is disabled',
     disabled: true,
   },
 };

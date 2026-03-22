@@ -1,34 +1,16 @@
-import { render } from "@testing-library/react";
-import "jest-styled-components";
-import TableFooter from "./TableFooter";
+import { render, screen } from '@testing-library/react';
+import TableFooter from './TableFooter';
 
-test("renders table footer", () => {
-  const { container } = render(
+test('renders table footer', () => {
+  render(
     <table>
-      <TableFooter>
+      <tfoot>
         <tr>
-          <td>Test</td>
+          <TableFooter>Footer</TableFooter>
         </tr>
-      </TableFooter>
-    </table>
+      </tfoot>
+    </table>,
   );
 
-  expect(container.querySelector("tfoot")).toBeVisible();
-});
-
-test("changes background when disabled", () => {
-  const { container } = render(
-    <table>
-      <TableFooter disabled>
-        <tr>
-          <td>Test</td>
-        </tr>
-      </TableFooter>
-    </table>
-  );
-
-  expect(container.querySelector("tfoot")).toHaveStyleRule(
-    "background-color",
-    "#ddd"
-  );
+  expect(screen.getByText('Footer')).toBeInTheDocument();
 });

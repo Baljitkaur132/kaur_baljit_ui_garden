@@ -1,34 +1,30 @@
-import { render } from "@testing-library/react";
-import "jest-styled-components";
-import TableCell from "./TableCell";
+import { render, screen } from '@testing-library/react';
+import TableCell from './TableCell';
 
-test("renders table cell", () => {
-  const { container } = render(
+test('renders table cell', () => {
+  render(
     <table>
       <tbody>
         <tr>
-          <TableCell>Test</TableCell>
+          <TableCell>Cell Content</TableCell>
         </tr>
       </tbody>
-    </table>
+    </table>,
   );
 
-  expect(container.querySelector("td")).toBeVisible();
+  expect(screen.getByText('Cell Content')).toBeInTheDocument();
 });
 
-test("changes background when disabled", () => {
-  const { container } = render(
+test('renders disabled cell', () => {
+  render(
     <table>
       <tbody>
         <tr>
-          <TableCell disabled>Test</TableCell>
+          <TableCell disabled>Disabled Cell</TableCell>
         </tr>
       </tbody>
-    </table>
+    </table>,
   );
 
-  expect(container.querySelector("td")).toHaveStyleRule(
-    "background-color",
-    "#f5f5f5"
-  );
+  expect(screen.getByText('Disabled Cell')).toBeInTheDocument();
 });

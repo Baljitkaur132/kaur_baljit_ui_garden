@@ -1,19 +1,17 @@
-import React from "react";
-import styled from "styled-components";
-import { TextProps } from "./Text.types";
+import React from 'react';
+import styled from 'styled-components';
 
-const StyledText = styled.p<{ disabled?: boolean; color?: string }>`
-  color: ${(props) => (props.disabled ? "gray" : props.color || "black")};
-  cursor: ${(props) => (props.disabled ? "not-allowed" : "default")};
-  font-size: 16px;
+interface TextProps {
+  text: string;
+  disabled?: boolean;
+}
 
-  @media (max-width: 768px) {
-    font-size: 14px;
-  }
+const StyledText = styled.p<{ disabled?: boolean }>`
+  color: ${({ disabled }) => (disabled ? '#999' : '#000')};
 `;
 
-const Text: React.FC<TextProps> = ({ content, disabled, color }) => {
-  return <StyledText disabled={disabled} color={color}>{content}</StyledText>;
+const Text: React.FC<TextProps> = ({ text, disabled }) => {
+  return <StyledText disabled={disabled}>{text}</StyledText>;
 };
 
 export default Text;

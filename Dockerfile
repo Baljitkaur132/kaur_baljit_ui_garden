@@ -1,7 +1,7 @@
-# Build stage
+# ---------- Build Stage ----------
 FROM node:18-alpine AS builder
 
-WORKDIR /app
+WORKDIR /kaur_baljit_ui_garden
 
 COPY package.json package-lock.json ./
 RUN npm install
@@ -9,10 +9,15 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-# Production stage
+
+# ---------- Production Stage ----------
 FROM nginx:alpine
 
-COPY --from=builder /app/build /usr/share/nginx/html
+RUN rm -rf /etc/nginx/conf.d/default.conf
+
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY --from=builder /kaur_baljit_ui_garden/build /usr/share/nginx/html
 
 EXPOSE 80
 

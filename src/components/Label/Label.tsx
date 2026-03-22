@@ -1,5 +1,5 @@
-import React from "react";
-import styled from "styled-components";
+import React from 'react';
+import styled from 'styled-components';
 
 export interface LabelProps {
   text: string;
@@ -12,15 +12,10 @@ const StyledLabel = styled.label<{
   disabled?: boolean;
 }>`
   font-size: 16px;
-  color: ${(props) =>
-    props.disabled ? "gray" : props.color || "black"};
+  color: ${(props) => (props.disabled ? 'gray' : props.color || 'black')};
 `;
 
-const Label = ({
-  text,
-  color,
-  disabled = false,
-}: LabelProps) => {
+const Label = ({ text, color, disabled = false }: LabelProps) => {
   return (
     <StyledLabel color={color} disabled={disabled}>
       {text}

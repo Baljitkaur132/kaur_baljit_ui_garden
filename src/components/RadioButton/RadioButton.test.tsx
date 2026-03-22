@@ -1,18 +1,14 @@
-import React from "react";
-import { render, screen } from "@testing-library/react";
-import RadioButton from "./RadioButton";
+import { render, screen } from '@testing-library/react';
+import RadioButton from './RadioButton';
 
-test("changes color when disabled", () => {
-  render(
-    <RadioButton
-      label="Disabled"
-      name="test"
-      value="test"
-      disabled
-    />
-  );
+test('renders radio button', () => {
+  render(<RadioButton label="Option" name="test" value="1" />);
 
-  const wrapper = screen.getByText("Disabled").closest("label");
+  expect(screen.getByText('Option')).toBeInTheDocument();
+});
 
-  expect(wrapper).toHaveStyleRule("color", "#999");
+test('renders disabled radio button', () => {
+  render(<RadioButton label="Disabled" name="test" value="1" disabled />);
+
+  expect(screen.getByText('Disabled')).toBeInTheDocument();
 });

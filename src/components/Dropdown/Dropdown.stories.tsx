@@ -1,40 +1,33 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
-import Dropdown from "./Dropdown";
+import React, { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import Dropdown from './Dropdown';
 
 const meta: Meta<typeof Dropdown> = {
-  title: "Components/Dropdown",
+  title: 'Components/Dropdown',
   component: Dropdown,
+  tags: ['autodocs'],
 };
 
 export default meta;
 
 type Story = StoryObj<typeof Dropdown>;
 
-const options = [
-  { label: "Option 1", value: "1" },
-  { label: "Option 2", value: "2" },
-  { label: "Option 3", value: "3" },
-];
+const DropdownTemplate: React.FC = () => {
+  const [value, setValue] = useState('');
 
-export const Default: Story = {
-  render: () => {
-    const [value, setValue] = useState("1");
-
-    return (
-      <Dropdown
-        options={options}
-        value={value}
-        onChange={setValue}
-      />
-    );
-  },
+  return (
+    <Dropdown
+      options={[
+        { label: 'One', value: 'one' },
+        { label: 'Two', value: 'two' },
+        { label: 'Three', value: 'three' },
+      ]}
+      value={value}
+      onChange={(val) => setValue(val)}
+    />
+  );
 };
 
-export const Disabled: Story = {
-  args: {
-    options,
-    value: "1",
-    disabled: true,
-  },
+export const Default: Story = {
+  render: () => <DropdownTemplate />,
 };

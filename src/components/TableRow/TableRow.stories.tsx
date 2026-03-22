@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import TableRow from "./TableRow";
+import type { Meta, StoryObj } from '@storybook/react';
+import TableRow from './TableRow';
 
 const meta: Meta<typeof TableRow> = {
-  title: "Components/TableRow",
+  title: 'Components/TableRow',
   component: TableRow,
 };
 
