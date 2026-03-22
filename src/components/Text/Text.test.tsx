@@ -1,17 +1,12 @@
-import React from 'react';
-import styled from 'styled-components';
+import { render, screen } from '@testing-library/react';
+import Text from './Text';
 
-interface TextProps {
-  text: string;
-  disabled?: boolean;
-}
+test('renders text', () => {
+  render(<Text text="Hello" />);
+  expect(screen.getByText('Hello')).toBeInTheDocument();
+});
 
-const StyledText = styled.p<{ disabled?: boolean }>`
-  color: ${({ disabled }) => (disabled ? '#999' : '#000')};
-`;
-
-const Text: React.FC<TextProps> = ({ text, disabled }) => {
-  return <StyledText disabled={disabled}>{text}</StyledText>;
-};
-
-export default Text;
+test('renders disabled text', () => {
+  render(<Text text="Disabled" disabled />);
+  expect(screen.getByText('Disabled')).toBeInTheDocument();
+});
