@@ -1,13 +1,15 @@
 # ---------- Build Stage ----------
 FROM node:18-alpine AS builder
 
-WORKDIR /kaur_baljit_ui_garden
+WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm install
 
 COPY . .
-RUN npm run build
+
+# Build Storybook instead of React app
+RUN npm run build-storybook
 
 
 # ---------- Production Stage ----------
@@ -17,7 +19,8 @@ RUN rm -rf /etc/nginx/conf.d/default.conf
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-COPY --from=builder /kaur_baljit_ui_garden/build /usr/share/nginx/html
+# Copy Storybook build
+COPY --from=builder /app/storybook-static /usr/share/nginx/html
 
 EXPOSE 80
 

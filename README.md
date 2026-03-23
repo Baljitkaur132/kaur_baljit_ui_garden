@@ -1,31 +1,34 @@
-# UI Garden
+# UI Component Library (Assignment 13)
 
-UI Garden is a reusable React component library built using modern frontend tools and best practices.
+## Description
+
+This project is a reusable React component library built with TypeScript, Storybook, and Styled Components. It includes testing, linting, and CI/CD integration.
+
+---
 
 ## Tech Stack
 
-- React
-- TypeScript
-- Styled-components
-- Storybook
-- Jest
-- Docker (Multi-stage production build with Nginx)
+* React
+* TypeScript
+* Styled-components
+* Storybook
+* Jest & Testing Library
+* ESLint & Prettier
+* Husky (pre-commit hooks)
+* GitHub Actions (CI/CD)
+* Docker (production deployment)
 
 ---
 
 ## Installation
 
-Clone the repository and install dependencies:
-
 npm install
 
 ---
 
-## Run Development Server
+## Run App (Development)
 
 npm start
-
-App runs at:
 http://localhost:3000
 
 ---
@@ -33,8 +36,6 @@ http://localhost:3000
 ## Run Storybook
 
 npm run storybook
-
-Storybook runs at:
 http://localhost:6006
 
 ---
@@ -51,54 +52,29 @@ npm run build
 
 ---
 
-## Docker Production Deployment
+## Docker Deployment (Assignment Requirement)
 
-Build Docker image:
+### Build Image
 
-docker build -t kaur_baljit_ui_garden .
+docker build -t kaur_baljit_coding_assignment13 .
 
-Run container:
+### Run Container
 
-docker run -d -p 8083:80 --name kaur_baljit_coding_assignment12 kaur_baljit_ui_garden
+docker run -p 8018:80 --name kaur_baljit_coding_assignment13 kaur_baljit_coding_assignment13
 
-Open in browser:
+### Open App
 
-http://127.0.0.1:8083
+http://localhost:8018
 
-(Note: On Windows with WSL2, 127.0.0.1 works better than localhost.)
+---
+
+## Code Quality
+
+* Husky runs pre-commit checks (Prettier, ESLint, Tests)
+* GitHub Actions runs CI pipeline on every push
 
 ---
 
 ## Author
 
 Baljit Kaur
-
-## npm run storybook
-
-## http://localhost:6006
-
-## npm test
-
-## Build Docker image:
-
-## docker build -t kaur_baljit_coding_assignment12 .
-
-## docker run -p 8083:80 --name kaur_baljit_coding_assignment12 kaur_baljit_coding_assignment12
-
-## http://localhost:8083
-
-## docker stop kaur_baljit_coding_assignment12
-
-## docker rm kaur_baljit_coding_assignment12
-
-## npm test -- --watchAll=false
-
-## npm install
-
-npm test -- --watchAll=false
-npm run storybook
-docker build -t kaur_baljit_coding_assignment12 .
-docker run -p 8083:80 kaur_baljit_coding_assignment12 ##
-
-http://localhost:6006
-http://localhost:8083

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 
 export interface TableRowProps {
-  children: ReactNode;
+  children?: ReactNode; // ✅ FIXED
   disabled?: boolean;
 }

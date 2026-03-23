@@ -1,15 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import TableRow from './TableRow';
 
-test('renders row', () => {
+test('renders table row', () => {
   render(
     <table>
       <tbody>
-        <TableRow />
+        <TableRow>
+          <td>Row Data</td>
+        </TableRow>
       </tbody>
     </table>,
   );
 
-  const row = screen.getByRole('row');
-  expect(row).toBeInTheDocument();
+  expect(screen.getByText('Row Data')).toBeInTheDocument();
 });
