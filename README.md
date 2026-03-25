@@ -78,3 +78,16 @@ http://localhost:8018
 ## Author
 
 Baljit Kaur
+
+npm test -- --watchAll=false
+
+npm run lint
+npm run lint -- --fix
+
+
+npm run build
+docker rm -f kaur_baljit_coding_assignment13
+docker run -p 8018:80 --name kaur_baljit_coding_assignment13 kaur_baljit_coding_assignment13
+
+git add .
+
